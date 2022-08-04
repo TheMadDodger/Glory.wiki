@@ -12,6 +12,12 @@ Hovering over the graph will show you the total time of that frame for both the 
 ![Profiler Graph](https://i.imgur.com/bkuMEOZ.png)
 _The sample graph_
 
+## Sample Inspector
+When clicking on a sample you can view more details of the sample in a hierarchy view underneath the graph. It should be noted that sample recording is paused when a sample is being inspecting. In this hierarchy view you can inspect every profiled record within that sample in order to understand which parts are making it take longer than expected. Time duration of each part is shown in ms.
+
+![Sample Hierarchy](https://i.imgur.com/KXbRrQm.png)
+_The sample hierarchy_
+
 ## Creating your own samples
 The engine can only record samples inside a thread sample, the main threads are the game thread and the graphics thread.
 To record your own samples in one of these 2 threads you can use `Profiler::BeginSample(name)` and `Profiler::EndSample()`.
@@ -45,12 +51,6 @@ Profiler::EndSample();
 There is no limit to nesting samples.
 
 You may also sample your own threads using `Profiler::BeginThread(name)` and `Profiler::EndThread()` the id of the current thread will be used to identify the samples you create on this thread after BeginThread was called. The profiler window currently does not display these, so you will have to make your own editor for this.
-
-## Sample Inspector
-When clicking on a sample you can view more details of the sample in a hierarchy view underneath the graph. It should be noted that sample recording is paused when a sample is being inspecting. In this hierarchy view you can inspect every profiled record within that sample in order to understand which parts are making it take longer than expected. Time duration of each part is shown in ms.
-
-![Sample Hierarchy](https://i.imgur.com/KXbRrQm.png)
-_The sample hierarchy_
 
 # Performance Metrics
 The editor also comes with a simple performance statistics window displaying some performance metrics from the last rendered frame.
